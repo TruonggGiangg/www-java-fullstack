@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách sản phẩm | Haravan Clone Dashboard</title>
+    <link rel="stylesheet" th:href="@{/CSS/style.css}">
+</head>
+<body>
+<!-- ========== SIDEBAR ========== -->
+<aside class="sidebar">
+    <div class="sidebar-header">
+        <img src="https://haravan.com/favicon.ico" alt="Logo">
+        <span>BeZi</span>
+    </div>
+
+    <div class="menu">
+        <a th:href="@{/}" class="menu-item">🏠 Tổng quan</a>
+        <div class="menu-group open">
+            <div class="menu-item dropdown-toggle active">
+                🏷️ Sản phẩm <span class="arrow">▾</span>
+            </div>
+            <div class="dropdown" style="display:flex;flex-direction:column;">
+                <a th:href="@{/products}" class="submenu-item active">Tất cả sản phẩm</a>
+                <a th:href="@{/products/group}" class="submenu-item">Nhóm sản phẩm</a>
+                <a th:href="@{/products/price}" class="submenu-item">Bảng giá</a>
+                <a th:href="@{/products/inventory}" class="submenu-item">Tồn kho</a>
+            </div>
+        </div>
+        <a th:href="@{/orders}" class="menu-item">🛒 Đơn hàng</a>
+        <a th:href="@{/customers}" class="menu-item">👥 Khách hàng</a>
+        <a th:href="@{/reports}" class="menu-item">📘 Báo cáo</a>
+        <a th:href="@{/settings}" class="menu-item">⚙️ Cấu hình</a>
+    </div>
+</aside>
+
+<!-- ========== MAIN CONTENT ========== -->
+<main class="main">
+    <div class="header">
+        <h2>Danh sách sản phẩm</h2>
+
+        <!-- Nút thao tác -->
+        <div class="actions">
+            <button class="btn-secondary">⬇️ Xuất dữ liệu</button>
+            <button class="btn-primary">➕ Tạo sản phẩm</button>
+        </div>
+    </div>
+
+    <!-- Thanh tìm kiếm -->
+    <div class="search-bar">
+        <input type="text" placeholder="🔍 Tìm kiếm sản phẩm...">
+        <button class="btn-filter">Thêm điều kiện lọc</button>
+    </div>
+
+    <!-- Bảng danh sách sản phẩm -->
+    <div class="product-table card">
+        <table>
+            <thead>
+            <tr>
+                <th></th>
+                <th>Tên sản phẩm</th>
+                <th>Tồn kho</th>
+                <th>Loại</th>
+                <th>Thương hiệu</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td><img src="https://cdn-icons-png.flaticon.com/512/2683/2683273.png" class="product-img"></td>
+                <td>Giấy A4 Double A 80gsm (500 tờ)</td>
+                <td>120 trang 1 biến thể</td>
+                <td>Văn phòng phẩm</td>
+                <td>Double A</td>
+            </tr>
+            <tr>
+                <td><img src="https://cdn-icons-png.flaticon.com/512/3081/3081875.png" class="product-img"></td>
+                <td>Bút bi Thiên Long TL-027</td>
+                <td>450 trang 1 biến thể</td>
+                <td>Bút viết</td>
+                <td>Thiên Long</td>
+            </tr>
+            <tr>
+                <td><img src="https://cdn-icons-png.flaticon.com/512/2027/2027874.png" class="product-img"></td>
+                <td>Bút chì Staedtler 2B</td>
+                <td>300 trang 1 biến thể</td>
+                <td>Bút viết</td>
+                <td>Staedtler</td>
+            </tr>
+            <tr>
+                <td><img src="https://cdn-icons-png.flaticon.com/512/706/706164.png" class="product-img"></td>
+                <td>Sổ tay lò xo A5</td>
+                <td>180 trang 1 biến thể</td>
+                <td>Sổ - Tập</td>
+                <td>Campus</td>
+            </tr>
+            <tr>
+                <td><img src="https://cdn-icons-png.flaticon.com/512/1500/1500368.png" class="product-img"></td>
+                <td>Kéo văn phòng Deli 18cm</td>
+                <td>85 trang 1 biến thể</td>
+                <td>Dụng cụ cắt</td>
+                <td>Deli</td>
+            </tr>
+            <tr>
+                <td><img src="https://cdn-icons-png.flaticon.com/512/2595/2595704.png" class="product-img"></td>
+                <td>Băng keo trong 5cm x 100Y</td>
+                <td>60 trang 1 biến thể</td>
+                <td>Dụng cụ dán</td>
+                <td>3M</td>
+            </tr>
+            <tr>
+                <td><img src="https://cdn-icons-png.flaticon.com/512/2984/2984753.png" class="product-img"></td>
+                <td>Kẹp giấy Binder Clip 32mm</td>
+                <td>250 trang 1 biến thể</td>
+                <td>Phụ kiện</td>
+                <td>Deli</td>
+            </tr>
+            <tr>
+                <td><img src="https://cdn-icons-png.flaticon.com/512/1183/1183621.png" class="product-img"></td>
+                <td>Ghim bấm số 10</td>
+                <td>140 trang 1 biến thể</td>
+                <td>Phụ kiện</td>
+                <td>Plus Japan</td>
+            </tr>
+            <tr>
+                <td><img src="https://cdn-icons-png.flaticon.com/512/705/705071.png" class="product-img"></td>
+                <td>Bấm kim số 10 Deli 0459</td>
+                <td>90 trang 1 biến thể</td>
+                <td>Dụng cụ bấm</td>
+                <td>Deli</td>
+            </tr>
+            <tr>
+                <td><img src="https://cdn-icons-png.flaticon.com/512/1785/1785839.png" class="product-img"></td>
+                <td>Khay đựng hồ sơ nhựa 3 tầng</td>
+                <td>40 trang 1 biến thể</td>
+                <td>Lưu trữ hồ sơ</td>
+                <td>King Jim</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <!-- PHÂN TRANG -->
+    <div class="pagination-bar">
+        <div class="pagination-left">
+            <label for="pageSize">Hiển thị</label>
+            <select id="pageSize" class="page-size">
+                <option>10</option>
+                <option selected>20</option>
+                <option>50</option>
+                <option>100</option>
+            </select>
+        </div>
+
+        <div class="pagination-right">
+            <span class="total">Tổng: 245</span>
+            <div class="page-buttons">
+                <button class="page-btn active">1</button>
+                <button class="page-btn">2</button>
+                <button class="page-btn">3</button>
+                <button class="page-btn">›</button>
+                <button class="page-btn">»</button>
+            </div>
+        </div>
+    </div>
+</main>
+
+
+<!-- ========== JS ========== -->
+<script>
+    // Giữ sidebar hoạt động dropdown
+    function toggleDropdown(id) {
+        const group = document.getElementById(id)?.parentElement;
+        if (!group) return;
+        document.querySelectorAll('.menu-group.open').forEach(g => {
+            if (g !== group) g.classList.remove('open');
+        });
+        group.classList.toggle('open');
+    }
+</script>
+<script>
+    document.querySelectorAll('.page-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.page-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        });
+    });
+</script>
+</body>
+</html>

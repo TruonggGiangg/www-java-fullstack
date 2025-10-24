@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Tổng quan | Haravan Clone Dashboard</title>
+    <link rel="stylesheet" th:href="@{/CSS/style.css}">
+    <!-- ✅ Chart.js phải load trước file chart.js của bạn -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script th:src="@{/JS/chart.js}" defer></script>
+</head>
+<body>
+<!-- ========== SIDEBAR ========== -->
+<aside class="sidebar">
+    <div class="sidebar-header">
+        <img src="https://haravan.com/favicon.ico" alt="Logo">
+        <span>BeZi</span>
+    </div>
+
+    <div class="menu">
+        <!-- Tổng quan -->
+        <a th:href="@{/}" class="menu-item active">🏠 Tổng quan</a>
+
+        <!-- Đơn hàng -->
+        <div class="menu-group">
+            <div class="menu-item dropdown-toggle" onclick="toggleDropdown('ordersDropdown')">
+                🛒 Đơn hàng <span class="arrow">▸</span>
+            </div>
+            <div id="ordersDropdown" class="dropdown">
+                <a th:href="@{/orders}" class="submenu-item">Tất cả đơn hàng</a>
+                <a th:href="@{/orders/merge}" class="submenu-item">Gộp đơn</a>
+                <a th:href="@{/orders/draft}" class="submenu-item">Đơn hàng nháp</a>
+                <a th:href="@{/orders/incomplete}" class="submenu-item">Chưa hoàn tất</a>
+                <a th:href="@{/orders/batch}" class="submenu-item">Giao hàng hàng loạt</a>
+            </div>
+        </div>
+
+        <!-- Sản phẩm -->
+        <div class="menu-group">
+            <div class="menu-item dropdown-toggle" onclick="toggleDropdown('productsDropdown')">
+                🏷️ Sản phẩm <span class="arrow">▸</span>
+            </div>
+            <div id="productsDropdown" class="dropdown">
+                <a th:href="@{/products}" class="submenu-item">Tất cả sản phẩm</a>
+                <a th:href="@{/products/group}" class="submenu-item">Nhóm sản phẩm</a>
+                <a th:href="@{/products/price}" class="submenu-item">Bảng giá</a>
+                <a th:href="@{/products/inventory}" class="submenu-item">Tồn kho</a>
+            </div>
+        </div>
+
+        <!-- Các mục khác -->
+        <a th:href="@{/customers}" class="menu-item">👥 Khách hàng</a>
+        <a th:href="@{/reports}" class="menu-item">📘 Báo cáo</a>
+        <a th:href="@{/settings}" class="menu-item">⚙️ Cấu hình</a>
+    </div>
+</aside>
+
+<!-- ========== MAIN CONTENT ========== -->
+<main class="main">
+    <div class="header">
+        <h2>Tổng quan</h2>
+
+        <!-- ✅ Menu tài khoản người dùng -->
+        <div class="user-menu">
+            <button id="userMenuButton" class="user-btn">
+                <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="user" class="avatar">
+                <span>Tường Vi ▾</span>
+            </button>
+
+            <div id="userDropdown" class="dropdown-user">
+                <div class="user-info-box">
+                    <strong>Vi</strong><br>
+                    <small>tuongvi15022002@gmail.com</small>
+                    <div class="store-name">🏬 Hi Clean Express</div>
+                </div>
+                <hr>
+                <a href="#">👤 Quản lý tài khoản</a>
+                <a href="#">🇻🇳 Tiếng Việt</a>
+                <a href="#">📘 Hướng dẫn sử dụng</a>
+                <a href="#">🔄 Đăng nhập tài khoản khác</a>
+                <a href="#">🚪 Đăng xuất</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== DASHBOARD SECTION ========== -->
+    <section class="section">
+        <h3>Kết quả kinh doanh hôm nay</h3>
+        <div class="cards-row">
+            <div class="mini-card">
+                <h5>Doanh thu</h5>
+                <p th:text="${todayRevenue} + ' ₫'">0 ₫</p>
+            </div>
+            <div class="mini-card">
+                <h5>Đơn hàng</h5>
+                <p th:text="${totalOrders}">0</p>
+            </div>
+            <div class="mini-card">
+                <h5>Lượng hàng đã bán</h5>
+                <p th:text="${soldQuantity}">0</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h3>Trạng thái đơn hàng</h3>
+        <div class="cards-row">
+            <div class="mini-card" style="background:#ffa726;color:white;">🧾 13 chưa thanh toán</div>
+            <div class="mini-card" style="background:#42a5f5;color:white;">📦 0 đang giao hàng</div>
+            <div class="mini-card" style="background:#9e9e9e;color:white;">🚫 6 hủy đơn hàng</div>
+        </div>
+    </section>
+
+    <!-- BIỂU ĐỒ DOANH THU -->
+    <section class="section">
+        <h3>Doanh thu thuần - Tất cả kênh bán hàng</h3>
+        <div class="card">
+            <canvas id="revenueChart" width="600" height="250"></canvas>
+        </div>
+    </section>
+</main>
+
+<!-- ========== SCRIPT ========== -->
+<script>
+    // Sidebar dropdown
+    function toggleDropdown(id) {
+        const group = document.getElementById(id)?.parentElement;
+        if (!group) return;
+        document.querySelectorAll('.menu-group.open').forEach(g => {
+            if (g !== group) g.classList.remove('open');
+        });
+        group.classList.toggle('open');
+    }
+
+    // User menu dropdown
+    document.addEventListener("DOMContentLoaded", function() {
+        const btn = document.getElementById("userMenuButton");
+        const menu = document.querySelector(".user-menu");
+
+        btn.addEventListener("click", function(e) {
+            e.stopPropagation();
+            menu.classList.toggle("open");
+            // Xoay mũi tên khi mở menu
+            btn.querySelector("span").classList.toggle("rotated");
+        });
+
+        document.addEventListener("click", function(e) {
+            if (!menu.contains(e.target)) {
+                menu.classList.remove("open");
+                btn.querySelector("span").classList.remove("rotated");
+            }
+        });
+    });
+</script>
+</body>
+</html>
